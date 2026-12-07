@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anib0se</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--font-ui); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .blue { fill:var(--accent-fill); }
+  .sky { fill:var(--accent); }
+  .cyan { fill:var(--accent-alt); }
+  .ink { fill:var(--fg); }
+  .cut { fill:var(--bg); }
+  .r { rx:var(--radius); }
+  .words { position:absolute; left:var(--gut); bottom:var(--gut); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:120px; line-height:.92; font-weight:400; letter-spacing:-.01em; color:var(--fg); }
+  .name .zero { color:var(--accent); }
+  .tag { margin:10px 0 0 4px; font-size:14px; line-height:20px; color:var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      accent-fill 80x240 bled off the top (the solid blue of the main action, largest) · accent 80x160 · accent-alt 80x200 tilted 8deg like the mark's third bar · fg 140x120 bleeding off the right edge (the ink) — about a third of 960x288
+  arrangement the logo mark scaled up: three rising bars in a row, bottoms on one line one gut above the edge, then an ink slab with satellites
+  pattern     literal motif, from the mark itself ("three bars in the brand gradient, the third tilted"): five small bars cut from the ink slab in bg at 20px pitch (sp-10, the .cards column gap), stepping down 1 / .75 / .5 like the mark
+  scales      sides in multiples of gut (40) and gut/2; gaps sp-10 (20); every corner radius (12px), cut bars radius-mark (4px, half their width)
+-->
+<rect class="blue r" x="40" y="-12" width="80" height="240" rx="12"/>
+<rect class="sky r" x="140" y="68" width="80" height="160" rx="12"/>
+<rect class="cyan r" x="240" y="28" width="80" height="200" rx="12" transform="rotate(8 280 128)"/>
+<rect class="ink r" x="352" y="108" width="140" height="120" rx="12"/>
+<rect class="cut" x="372" y="128" width="8" height="80" rx="4"/>
+<rect class="cut" x="392" y="138" width="8" height="70" rx="4" opacity=".75"/>
+<rect class="cut" x="412" y="148" width="8" height="60" rx="4" opacity=".5"/>
+<rect class="cut" x="432" y="158" width="8" height="50" rx="4" opacity=".5"/>
+<rect class="cut" x="452" y="168" width="8" height="40" rx="4" opacity=".5"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Anib<span class="zero">0</span>se</h1>
+<p class="tag">The chrome stays quiet, the covers carry the colour.</p>
+</div>
+</div>
+</body>
+</html>

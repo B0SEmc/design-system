@@ -1,0 +1,507 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-11T18:20:00Z"
+ },
+ "title": "Anib0se",
+ "namespace": "Anib0se",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "anib0se-mark.svg",
+    "app-icon-512.png",
+    "app-icon-maskable-512.png",
+    "apple-touch-icon.png"
+   ],
+   "files": {
+    "anib0se-mark.svg": {
+     "name": "anib0se-mark.svg",
+     "blob": "a4ae0b5a67e9db1c595f4a1ae77efd81",
+     "size": 567,
+     "type": "image/svg+xml"
+    },
+    "app-icon-512.png": {
+     "name": "app-icon-512.png",
+     "blob": "3a09144b5179730b9be6ba2358d99571",
+     "size": 41020,
+     "type": "image/png"
+    },
+    "app-icon-maskable-512.png": {
+     "name": "app-icon-maskable-512.png",
+     "blob": "1381b9d16064920dc37e1f79b81c8b03",
+     "size": 24013,
+     "type": "image/png"
+    },
+    "apple-touch-icon.png": {
+     "name": "apple-touch-icon.png",
+     "blob": "fc3fda09e925bd2b0b0ed7a9bdd1ac6a",
+     "size": 8113,
+     "type": "image/png"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [
+    "list.svg",
+    "search.svg",
+    "calendar.svg",
+    "bell.svg",
+    "users.svg",
+    "play.svg",
+    "sparkles.svg",
+    "offline.svg",
+    "alert.svg",
+    "clock.svg",
+    "lock.svg",
+    "compass.svg",
+    "filter.svg",
+    "minus.svg",
+    "plus.svg",
+    "arrow-left.svg",
+    "arrow-right.svg",
+    "x.svg",
+    "user.svg",
+    "chart.svg",
+    "settings.svg",
+    "keyboard.svg",
+    "external.svg",
+    "logout.svg",
+    "arrow-up.svg",
+    "arrow-up-right.svg",
+    "bookmark-fill.svg",
+    "check.svg",
+    "chevron-left.svg",
+    "chevron-right.svg",
+    "chevrons.svg",
+    "comment.svg",
+    "edit.svg",
+    "episodes.svg",
+    "expand.svg",
+    "heart-fill.svg",
+    "moon.svg",
+    "more.svg",
+    "next.svg",
+    "pause-fill.svg",
+    "play-fill.svg",
+    "previous.svg",
+    "star-fill.svg",
+    "sun.svg",
+    "rewind.svg",
+    "forward.svg",
+    "volume.svg",
+    "volume-low.svg",
+    "mute.svg",
+    "subtitles.svg",
+    "audio.svg",
+    "fullscreen.svg",
+    "fullscreen-exit.svg",
+    "time.svg",
+    "speed.svg",
+    "chevron-down.svg",
+    "refresh.svg",
+    "home.svg",
+    "tv.svg",
+    "book.svg",
+    "leaf.svg",
+    "cube.svg"
+   ],
+   "files": {
+    "list.svg": {
+     "name": "list.svg",
+     "blob": "6f03717593dadf266b9c4ca3a0022f44",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "search.svg": {
+     "name": "search.svg",
+     "blob": "d6200d1f2d984554f121ff9bb9bfbcf9",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "calendar.svg": {
+     "name": "calendar.svg",
+     "blob": "de935d7278054cd1ddf908d596dd128b",
+     "size": 287,
+     "type": "image/svg+xml"
+    },
+    "bell.svg": {
+     "name": "bell.svg",
+     "blob": "6cc8b77089e93f33fc1bdfa149fd1259",
+     "size": 268,
+     "type": "image/svg+xml"
+    },
+    "users.svg": {
+     "name": "users.svg",
+     "blob": "5ca10dd1ebc675100d65737657d7c7c2",
+     "size": 323,
+     "type": "image/svg+xml"
+    },
+    "play.svg": {
+     "name": "play.svg",
+     "blob": "02d520a9fac81789904748cfc744be85",
+     "size": 212,
+     "type": "image/svg+xml"
+    },
+    "sparkles.svg": {
+     "name": "sparkles.svg",
+     "blob": "4ed791adcf9b5bd7c1ec5b365aafe2fa",
+     "size": 308,
+     "type": "image/svg+xml"
+    },
+    "offline.svg": {
+     "name": "offline.svg",
+     "blob": "ada9ac87cd041848a0ba5f0b8d47eb4b",
+     "size": 365,
+     "type": "image/svg+xml"
+    },
+    "alert.svg": {
+     "name": "alert.svg",
+     "blob": "77fd0650a7884a97176d52c972bda32c",
+     "size": 291,
+     "type": "image/svg+xml"
+    },
+    "clock.svg": {
+     "name": "clock.svg",
+     "blob": "d66b2803028ac2678fae4050038adb2f",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "lock.svg": {
+     "name": "lock.svg",
+     "blob": "f7da41df778075e0be7131fb6fb98cb2",
+     "size": 234,
+     "type": "image/svg+xml"
+    },
+    "compass.svg": {
+     "name": "compass.svg",
+     "blob": "840a34c6cdeada90f76bf91b5c1a173a",
+     "size": 273,
+     "type": "image/svg+xml"
+    },
+    "filter.svg": {
+     "name": "filter.svg",
+     "blob": "45b135fd81ad266395a2bcb8a4d04a5b",
+     "size": 220,
+     "type": "image/svg+xml"
+    },
+    "minus.svg": {
+     "name": "minus.svg",
+     "blob": "4b8e0f02bff4a96cadb3dece81ed06f3",
+     "size": 205,
+     "type": "image/svg+xml"
+    },
+    "plus.svg": {
+     "name": "plus.svg",
+     "blob": "d38c7b2d95950b8e6d94b13b8bb04edb",
+     "size": 213,
+     "type": "image/svg+xml"
+    },
+    "arrow-left.svg": {
+     "name": "arrow-left.svg",
+     "blob": "cbf5a04a5da6b634490fbf91372fc9d2",
+     "size": 220,
+     "type": "image/svg+xml"
+    },
+    "arrow-right.svg": {
+     "name": "arrow-right.svg",
+     "blob": "54f88f557019c6bcd9bb003c7c5b33b2",
+     "size": 218,
+     "type": "image/svg+xml"
+    },
+    "x.svg": {
+     "name": "x.svg",
+     "blob": "806191e29251e9a68a50782de24670fd",
+     "size": 217,
+     "type": "image/svg+xml"
+    },
+    "user.svg": {
+     "name": "user.svg",
+     "blob": "0e778de12cf5937beb158a6b08bd506d",
+     "size": 252,
+     "type": "image/svg+xml"
+    },
+    "chart.svg": {
+     "name": "chart.svg",
+     "blob": "657d23137ffcc676b24333e8e88e86a2",
+     "size": 230,
+     "type": "image/svg+xml"
+    },
+    "settings.svg": {
+     "name": "settings.svg",
+     "blob": "caee9f115ba7d80f8281a21a6b642998",
+     "size": 846,
+     "type": "image/svg+xml"
+    },
+    "keyboard.svg": {
+     "name": "keyboard.svg",
+     "blob": "8b50f4ef3def3998d74b3886709e323d",
+     "size": 317,
+     "type": "image/svg+xml"
+    },
+    "external.svg": {
+     "name": "external.svg",
+     "blob": "e3408bd2dc692b49a5fbca8fd98dab0c",
+     "size": 273,
+     "type": "image/svg+xml"
+    },
+    "logout.svg": {
+     "name": "logout.svg",
+     "blob": "5c00c0e75baca6aab8bb419ebf428c99",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "arrow-up.svg": {
+     "name": "arrow-up.svg",
+     "blob": "d514267a4dd7277de4439ac301d68b75",
+     "size": 218,
+     "type": "image/svg+xml"
+    },
+    "arrow-up-right.svg": {
+     "name": "arrow-up-right.svg",
+     "blob": "98f04d281307f251c18a9a7d9f9be358",
+     "size": 215,
+     "type": "image/svg+xml"
+    },
+    "bookmark-fill.svg": {
+     "name": "bookmark-fill.svg",
+     "blob": "9c820f3b977b433fad4d1d31def7aa05",
+     "size": 170,
+     "type": "image/svg+xml"
+    },
+    "check.svg": {
+     "name": "check.svg",
+     "blob": "56d374588ae80cb88f248cc882e1989d",
+     "size": 211,
+     "type": "image/svg+xml"
+    },
+    "chevron-left.svg": {
+     "name": "chevron-left.svg",
+     "blob": "42be98678db88649f650320eebcf307a",
+     "size": 212,
+     "type": "image/svg+xml"
+    },
+    "chevron-right.svg": {
+     "name": "chevron-right.svg",
+     "blob": "a38a6ab04e65e26fac700bc69e2cad75",
+     "size": 209,
+     "type": "image/svg+xml"
+    },
+    "chevrons.svg": {
+     "name": "chevrons.svg",
+     "blob": "3943a46ff59a14719864429fd634ef1d",
+     "size": 226,
+     "type": "image/svg+xml"
+    },
+    "comment.svg": {
+     "name": "comment.svg",
+     "blob": "c8b8ce9f899e8055fa1fe6b2b1f4e238",
+     "size": 215,
+     "type": "image/svg+xml"
+    },
+    "edit.svg": {
+     "name": "edit.svg",
+     "blob": "67d6c22d6bf1cfeb818407fd350c2647",
+     "size": 247,
+     "type": "image/svg+xml"
+    },
+    "episodes.svg": {
+     "name": "episodes.svg",
+     "blob": "89371675a1ecd2beed509842bda7e558",
+     "size": 220,
+     "type": "image/svg+xml"
+    },
+    "expand.svg": {
+     "name": "expand.svg",
+     "blob": "558720feaa49739fe9ea5d94bd924c6a",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "heart-fill.svg": {
+     "name": "heart-fill.svg",
+     "blob": "82e10c533cd849d71318f021c5d5407d",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "moon.svg": {
+     "name": "moon.svg",
+     "blob": "b0b37b0d83019fef91432c886d911a06",
+     "size": 241,
+     "type": "image/svg+xml"
+    },
+    "more.svg": {
+     "name": "more.svg",
+     "blob": "2cc5d22ef644d319360ad962321b3946",
+     "size": 223,
+     "type": "image/svg+xml"
+    },
+    "next.svg": {
+     "name": "next.svg",
+     "blob": "4888425981fda35d10175acf33ae16f5",
+     "size": 143,
+     "type": "image/svg+xml"
+    },
+    "pause-fill.svg": {
+     "name": "pause-fill.svg",
+     "blob": "b2f3f3ba2ca83e82283d16fe601e10d5",
+     "size": 143,
+     "type": "image/svg+xml"
+    },
+    "play-fill.svg": {
+     "name": "play-fill.svg",
+     "blob": "4f654f6bfb1afef0b5123e15a7e0a31d",
+     "size": 130,
+     "type": "image/svg+xml"
+    },
+    "previous.svg": {
+     "name": "previous.svg",
+     "blob": "881bf89746e04149a3bf0e2492ecf9a5",
+     "size": 143,
+     "type": "image/svg+xml"
+    },
+    "star-fill.svg": {
+     "name": "star-fill.svg",
+     "blob": "cf49a72ad11fdbe37e82a032cb36e6e5",
+     "size": 195,
+     "type": "image/svg+xml"
+    },
+    "sun.svg": {
+     "name": "sun.svg",
+     "blob": "4eaae63a11da9933081fe9804ad8938c",
+     "size": 330,
+     "type": "image/svg+xml"
+    },
+    "rewind.svg": {
+     "name": "rewind.svg",
+     "blob": "1b1e8b11f2155911bac7b130fd08bb71",
+     "size": 225,
+     "type": "image/svg+xml"
+    },
+    "forward.svg": {
+     "name": "forward.svg",
+     "blob": "9734bd209e4a9fc65a8a4d346798bf5f",
+     "size": 222,
+     "type": "image/svg+xml"
+    },
+    "volume.svg": {
+     "name": "volume.svg",
+     "blob": "8e9d8a86b35c705ad84b8485e47a2e59",
+     "size": 264,
+     "type": "image/svg+xml"
+    },
+    "volume-low.svg": {
+     "name": "volume-low.svg",
+     "blob": "83978cb8d359b6760d493774de9f635a",
+     "size": 240,
+     "type": "image/svg+xml"
+    },
+    "mute.svg": {
+     "name": "mute.svg",
+     "blob": "c4ed26790f9fad499fa0b36f6c97caf6",
+     "size": 236,
+     "type": "image/svg+xml"
+    },
+    "subtitles.svg": {
+     "name": "subtitles.svg",
+     "blob": "4f3eb19aff87ce4fba52d52ed7b20ab6",
+     "size": 296,
+     "type": "image/svg+xml"
+    },
+    "audio.svg": {
+     "name": "audio.svg",
+     "blob": "8482a5667fb5fb64ff6d08f2ffc386e8",
+     "size": 276,
+     "type": "image/svg+xml"
+    },
+    "fullscreen.svg": {
+     "name": "fullscreen.svg",
+     "blob": "ac1617fb52216d59904a757694cf90dc",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "fullscreen-exit.svg": {
+     "name": "fullscreen-exit.svg",
+     "blob": "d85b5f002ccf3b4e035c08be64cba190",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "time.svg": {
+     "name": "time.svg",
+     "blob": "1d9ee672ad8fc0a3ba283de0fe650983",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "speed.svg": {
+     "name": "speed.svg",
+     "blob": "38ffe301a2b57e4fb5d6731d9c955299",
+     "size": 231,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "name": "chevron-down.svg",
+     "blob": "af58999cd4a4426195f0864ab9f40be9",
+     "size": 209,
+     "type": "image/svg+xml"
+    },
+    "refresh.svg": {
+     "name": "refresh.svg",
+     "blob": "9ae896632361ccf6dc2a4e59a5670fd5",
+     "size": 233,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "name": "home.svg",
+     "blob": "59ad312e6617d5846ded9ac483e88024",
+     "size": 259,
+     "type": "image/svg+xml"
+    },
+    "tv.svg": {
+     "name": "tv.svg",
+     "blob": "1ea41e125fc1ee36f54d56db74bc6c7e",
+     "size": 277,
+     "type": "image/svg+xml"
+    },
+    "book.svg": {
+     "name": "book.svg",
+     "blob": "e7191c9f4398e58fc31bedc423d86bc5",
+     "size": 352,
+     "type": "image/svg+xml"
+    },
+    "leaf.svg": {
+     "name": "leaf.svg",
+     "blob": "befb5350ebf2da7832a02ad5ddc1942c",
+     "size": 242,
+     "type": "image/svg+xml"
+    },
+    "cube.svg": {
+     "name": "cube.svg",
+     "blob": "2d290114a4e202b9dc782d01d52a2885",
+     "size": 254,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Marcel",
+  "at": "2026-11-20T22:37:55Z",
+  "via": "GitHub · B0SEmc/anib0se@fb6ecdc",
+  "note": "Colours: the new site blue, flat buttons and bars, one family for roles, every colour named"
+ }
+}

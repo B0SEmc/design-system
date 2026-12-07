@@ -1,0 +1,1288 @@
+/* Anib0se components — a static rendition of the app's styles (Zéro, main@5038141, colours main@fb6ecdc).
+   The shared pieces (.btn, .kbd, .st, .frost, .field, .pills, .eyebrow, .skeleton, .spinner, .cards, .rise)
+   are copied from src/app.css; the rest re-scopes the <style> blocks of the Svelte components named above
+   each section. Every value comes from tokens.json through var(--…). */
+
+:root {
+	/* The app's own names for the interface family and the tunings that are not tokens here. */
+	--font: var(--font-ui);
+	--text-adjust: 0.55;
+	--display-stroke: 0.016em;
+	/* The one brand light: flat, no gradient on a button or a bar. */
+	--brand-bar: var(--accent);
+}
+
+html {
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	/* Never fake a bold: nothing is heavier than 600, and Instrument Serif has a single weight. */
+	font-synthesis-weight: none;
+	scrollbar-color: var(--surface-3) transparent;
+	caret-color: var(--accent);
+	accent-color: var(--accent);
+}
+body {
+	margin: 0;
+	background: var(--bg);
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+button {
+	cursor: pointer;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: var(--radius);
+}
+::selection {
+	background: var(--accent-soft);
+}
+p {
+	text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+	margin: 0;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+/* ── Button (src/app.css .btn) ─────────────────────────────── */
+/* Sizes: .xs 28, .small 32, default 38, .big 48. Variants: default (a cut control), .primary (flat
+   accent-fill, dark text), .ghost (no fill until hovered), .danger (red word, red fill on hover), .icon (a square). */
+.btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: var(--ctl-md);
+	padding: 0 16px;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--surface-2);
+	box-shadow: var(--shadow-ctl);
+	font-weight: 600;
+	font-size: var(--text-body);
+	white-space: nowrap;
+	transition:
+		background var(--t-fast),
+		box-shadow var(--t-med) var(--ease-out),
+		transform var(--t-fast) var(--ease-out),
+		opacity var(--t-fast);
+}
+.btn:hover {
+	background: var(--surface-3);
+}
+.btn:active {
+	transform: scale(0.97);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+.btn.primary {
+	background: var(--accent-fill);
+	color: var(--on-accent);
+	box-shadow:
+		inset 0 1px 0 var(--btn-lip),
+		var(--shadow-btn);
+	transition:
+		filter var(--t-fast),
+		transform var(--t-fast) var(--ease-out),
+		opacity var(--t-fast);
+}
+.btn.primary:hover {
+	background: var(--accent-fill);
+	filter: brightness(1.06);
+}
+.btn.primary:active {
+	filter: brightness(0.94);
+}
+.btn.primary:disabled {
+	filter: none;
+}
+.btn.small {
+	height: var(--ctl-sm);
+	padding: 0 12px;
+	gap: 6px;
+	font-size: var(--text-label);
+}
+.btn.xs {
+	height: var(--ctl-xs);
+	padding: 0 10px;
+	gap: 6px;
+	font-size: var(--text-small);
+}
+.btn.big {
+	height: var(--ctl-lg);
+	padding: 0 24px;
+	font-size: var(--text-body-lg);
+}
+.btn.ghost {
+	background: transparent;
+	box-shadow: none;
+	color: var(--fg-2);
+}
+.btn.ghost:hover {
+	background: var(--surface-2);
+	color: var(--fg);
+}
+.btn.danger {
+	color: var(--bad);
+}
+.btn.danger:hover {
+	background: var(--bad-soft);
+	box-shadow: inset 0 0 0 1px var(--bad-line);
+}
+.btn.icon {
+	width: var(--ctl-md);
+	padding: 0;
+	color: var(--fg-2);
+}
+.btn.icon:hover {
+	color: var(--fg);
+}
+.btn.icon.small {
+	width: var(--ctl-sm);
+}
+
+/* ── Kbd (src/app.css .kbd) ────────────────────────────────── */
+.kbd,
+kbd.k {
+	display: inline-grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: var(--radius-key);
+	background: var(--surface-3);
+	box-shadow: inset 0 -1px 0 var(--line-2);
+	color: var(--fg-3);
+	font: 600 var(--text-caption) var(--font);
+	line-height: 1;
+}
+
+/* ── Status label (src/app.css .st): a dot and a word, in the status colour (set --c) ── */
+.st {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 22px;
+	padding: 0 8px;
+	border-radius: var(--radius-key);
+	background: color-mix(in srgb, var(--c, var(--fg-3)) 13%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--fg-3)) 30%, transparent);
+	color: var(--c, var(--fg-2));
+	font-size: var(--text-small);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.st::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border-radius: var(--radius-dot);
+	background: currentColor;
+}
+
+/* Floating surfaces (menus, selects, popovers): frosted, with the overlay edge. */
+.frost {
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	box-shadow: var(--shadow-pop);
+}
+
+/* ── Field (src/app.css .field): a well, a step below the surface ── */
+.field {
+	height: var(--ctl-md);
+	width: 100%;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--bg-inset);
+	box-shadow: 0 0 0 1px var(--border) inset;
+	outline: none;
+	transition: box-shadow var(--t-fast);
+}
+textarea.field {
+	height: auto;
+	padding: 10px 14px;
+	resize: vertical;
+}
+.field:focus,
+.field.is-focus {
+	box-shadow: 0 0 0 2px var(--accent) inset;
+}
+.field::placeholder {
+	color: var(--fg-4);
+}
+
+/* ── Text helpers (src/app.css) ────────────────────────────── */
+.muted {
+	color: var(--fg-2);
+}
+.eyebrow {
+	font-size: var(--text-small);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fg-3);
+}
+/* Long reading text (src/lib/components/Html.svelte .prose) */
+.prose {
+	font-family: var(--font-text);
+	font-size-adjust: var(--text-adjust);
+	color: var(--fg-2);
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+/* ── Segmented control (src/app.css .pills, [data-glide]) ─── */
+.pills {
+	display: inline-flex;
+	gap: 2px;
+	padding: 4px;
+	border-radius: var(--radius);
+	background: var(--seg-track);
+}
+.pills.fill {
+	display: grid;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+}
+.pills button,
+.pills a {
+	height: var(--ctl-inner);
+	padding: 0 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-2);
+	font-size: var(--text-label);
+	font-weight: 600;
+	white-space: nowrap;
+	transition:
+		background var(--t-med) var(--ease-out),
+		color var(--t-fast);
+}
+.pills button:hover,
+.pills a:hover {
+	color: var(--fg);
+}
+.pills .on {
+	background: var(--seg-thumb);
+	color: var(--fg);
+	box-shadow: var(--seg-thumb-shadow);
+}
+
+/* ── Loading (src/app.css .skeleton, .spinner) ─────────────── */
+.skeleton {
+	border-radius: var(--radius);
+	background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 300% 100%;
+	animation: shimmer 1.4s linear infinite;
+}
+/* Round: one of the three round exceptions (with the notification bubble and switches). */
+.spinner {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 3px solid var(--surface-3);
+	border-top-color: var(--accent);
+	animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+@keyframes shimmer {
+	to {
+		background-position: -300% 0;
+	}
+}
+/* Staggered entrance: set --i on each item. */
+.rise {
+	animation: rise 360ms var(--ease-out) backwards;
+	animation-delay: calc(min(var(--i, 0), 20) * 22ms);
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+/* Card grids (covers, portraits) */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+	gap: 28px 20px;
+}
+
+/* ── Select (src/lib/components/Select.svelte) ─────────────── */
+.select {
+	position: relative;
+	display: inline-block;
+	min-width: 140px;
+}
+.select-trigger {
+	width: 100%;
+	height: var(--ctl-md);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 12px 0 14px;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--surface-2);
+	box-shadow: var(--shadow-ctl);
+	font-size: var(--text-body);
+	font-weight: 600;
+	text-align: left;
+	transition:
+		box-shadow var(--t-fast),
+		background var(--t-fast);
+}
+.select-trigger:hover {
+	background: var(--surface-3);
+}
+.select-trigger.open {
+	box-shadow:
+		0 0 0 2px var(--accent) inset,
+		0 1px 2px var(--scrim-soft);
+}
+.select-trigger .val {
+	flex: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.select-trigger svg {
+	flex: none;
+	opacity: 0.6;
+}
+/* Frosted, like a macOS menu: what is behind shows through, blurred. */
+.menu {
+	max-height: 320px;
+	overflow-y: auto;
+	padding: 6px;
+	display: grid;
+	border-radius: var(--radius);
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	box-shadow: var(--shadow-pop);
+	scrollbar-width: thin;
+}
+.menu button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+	font-weight: 600;
+	text-align: left;
+	white-space: nowrap;
+}
+.menu button.active {
+	background: var(--surface-2);
+	color: var(--fg);
+}
+.menu button.on {
+	color: var(--fg);
+}
+.menu button svg {
+	margin-left: auto;
+	color: var(--accent);
+}
+
+/* ── Status picker (src/lib/components/StatusPicker.svelte) ─ */
+.status-current {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: var(--ctl-md);
+	padding: 0 12px 0 14px;
+	border: 0;
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--dot) 16%, var(--surface-3));
+	box-shadow:
+		inset 0 0 0 1px color-mix(in srgb, var(--dot) 30%, transparent),
+		inset 0 1px 0 var(--edge-light);
+	font-weight: 600;
+	font-size: var(--text-body);
+	transition:
+		background var(--t-fast),
+		transform var(--t-fast) var(--ease-out);
+}
+.status-current:hover {
+	background: color-mix(in srgb, var(--dot) 26%, var(--surface-3));
+}
+.status-current:active {
+	transform: scale(0.97);
+}
+.status-current.empty {
+	--dot: var(--accent);
+	background: var(--accent-fill);
+	color: var(--on-accent);
+}
+.status-current svg {
+	opacity: 0.7;
+}
+.status-dot {
+	display: inline-block;
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border-radius: var(--radius-dot);
+	background: var(--dot);
+}
+.status-menu {
+	min-width: 190px;
+}
+.status-menu button {
+	padding: 10px 10px;
+}
+.status-menu button:hover {
+	background: color-mix(in srgb, var(--dot) 12%, var(--surface-2));
+	color: var(--fg);
+}
+.status-menu button svg {
+	color: var(--dot);
+}
+
+/* ── Stepper (ProgressStepper.svelte, ScoreInput.svelte, NumberStepper.svelte) ── */
+.stepper {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: var(--ctl-md);
+	padding: 0 4px;
+	border-radius: var(--radius);
+	background: var(--surface-3);
+	box-shadow: var(--shadow-ctl);
+}
+/* With its label inside (the list steppers): the label leads, the control follows. */
+.stepper.labelled {
+	padding-left: 14px;
+}
+.stepper .lbl {
+	margin-right: 6px;
+	font-size: var(--text-label);
+	font-weight: 600;
+	color: var(--fg-2);
+}
+.stepper button {
+	display: inline-grid;
+	place-items: center;
+	width: 28px;
+	height: var(--ctl-inner);
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-2);
+	transition:
+		background var(--t-fast),
+		backdrop-filter var(--t-fast),
+		color var(--t-fast),
+		transform var(--t-fast) var(--ease-out);
+}
+.stepper button:hover:not(:disabled) {
+	background: var(--surface-4);
+	color: var(--fg);
+}
+.stepper button:active:not(:disabled) {
+	transform: scale(0.88);
+}
+.stepper button:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+.stepper input {
+	height: var(--ctl-inner);
+	padding: 0 4px;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg);
+	font: 600 var(--text-body-lg) var(--font);
+	text-align: center;
+	outline: none;
+	transition: background var(--t-fast);
+}
+/* A numeric field hollows under the pointer rather than brightening. */
+.stepper input:hover,
+.stepper input:focus {
+	background: var(--bg-inset);
+}
+.stepper input::placeholder {
+	color: var(--fg-3);
+}
+.stepper .of {
+	margin: 0 2px 0 -2px;
+	color: var(--fg-3);
+	font-weight: 600;
+	white-space: nowrap;
+}
+/* The score: tinted by its tier (set .good, .ok or .bad). */
+.stepper.score {
+	--t: var(--fg-2);
+	background: color-mix(in srgb, var(--t) 10%, var(--surface-3));
+	box-shadow:
+		inset 0 0 0 1px color-mix(in srgb, var(--t) 22%, var(--border)),
+		inset 0 1px 0 var(--edge-light);
+	transition: background var(--t-med);
+}
+.stepper.score.good {
+	--t: var(--good);
+}
+.stepper.score.ok {
+	--t: var(--warn);
+}
+.stepper.score.bad {
+	--t: var(--bad);
+}
+.stepper.score input {
+	color: var(--t);
+	font-size: var(--text-title-sm);
+}
+/* On a tint that changes with the score, the hover inverts slightly what sits behind it. */
+.stepper.score button:hover:not(:disabled) {
+	background: none;
+	backdrop-filter: invert(0.16);
+}
+
+/* ── Switch (EntryEditor.svelte, ListPage.svelte): round, one of the three round exceptions ── */
+.switch {
+	position: relative;
+	display: inline-flex;
+}
+.switch input {
+	position: absolute;
+	opacity: 0;
+}
+.switch > span {
+	position: relative;
+	display: block;
+	width: 38px;
+	height: 22px;
+	border-radius: 999px;
+	background: var(--surface-3);
+	transition: background var(--t-fast);
+}
+.switch > span::after {
+	content: '';
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--on-media);
+	transition: transform var(--t-med) var(--ease-out);
+}
+.switch input:checked + span {
+	background: var(--accent);
+}
+.switch input:checked + span::after {
+	transform: translateX(16px);
+}
+.switch input:focus-visible + span {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* ── Cover card (src/lib/components/CoverCard.svelte, Cover.svelte) ── */
+.cover-card {
+	position: relative;
+	min-width: 0;
+}
+.cover-card .tilt {
+	position: relative;
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-cover);
+	transition:
+		transform 600ms var(--ease-out),
+		box-shadow var(--t-slow) var(--ease-out);
+}
+.cover-card:hover .tilt {
+	transform: translateY(-4px);
+	transition:
+		transform 200ms var(--ease-out),
+		box-shadow var(--t-slow) var(--ease-out);
+	box-shadow:
+		0 0 0 1px var(--media-fill),
+		0 20px 38px -12px var(--scrim);
+}
+.cover-card .art {
+	position: relative;
+	display: block;
+	aspect-ratio: 2 / 3;
+	border-radius: inherit;
+	overflow: hidden;
+	clip-path: inset(0 round var(--radius));
+	/* Before the picture arrives: the title's own colour (set --c), muted. */
+	background: color-mix(in srgb, var(--c, var(--surface-3)) 35%, var(--surface-2));
+}
+.cover-card .shade {
+	position: absolute;
+	inset: auto -1px -1px -1px;
+	padding: 48px 12px 12px;
+	display: grid;
+	gap: 4px;
+	background: linear-gradient(transparent, var(--veil-soft) 35%, var(--veil-strong));
+	color: var(--on-media);
+}
+.cover-card .t {
+	font-weight: 600;
+	font-size: var(--text-body);
+	line-height: 1.3;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.cover-card .sub {
+	display: block;
+	min-height: 18px;
+	padding-right: 40px;
+	font-size: var(--text-small);
+	color: var(--on-media-2);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.cover-card .bar {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 4px;
+	background: var(--media-fill);
+}
+.cover-card .bar span {
+	display: block;
+	height: 100%;
+	background: var(--brand-bar);
+	transition: width var(--t-med) var(--ease-out);
+}
+.cover-card .tl,
+.cover-card .tr {
+	position: absolute;
+	z-index: 1;
+	top: 8px;
+}
+.cover-card .tl {
+	left: 8px;
+}
+.cover-card .tr {
+	right: 8px;
+}
+.cover-card .act {
+	position: absolute;
+	z-index: 1;
+	right: 8px;
+	bottom: 10px;
+	display: flex;
+	gap: 6px;
+}
+.cover-card .plus,
+.cover-card .more {
+	height: var(--ctl-xs);
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+	color: var(--on-media);
+	font-size: var(--text-small);
+	font-weight: 600;
+	transition:
+		background var(--t-fast),
+		color var(--t-fast),
+		transform var(--t-fast) var(--ease-out);
+}
+.cover-card .more {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	padding: 0;
+}
+.cover-card .plus:hover,
+.cover-card .more:hover {
+	background: var(--on-media);
+	color: var(--ink);
+}
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: var(--radius-key);
+	background: var(--veil);
+	color: var(--on-media);
+	font-size: var(--text-small);
+	font-weight: 600;
+}
+.chip i {
+	width: 7px;
+	height: 7px;
+	border-radius: var(--radius-dot);
+	background: var(--dot);
+}
+/* Your own score: outlined in its tier colour. */
+.chip.score {
+	min-width: 38px;
+	justify-content: center;
+	font-size: var(--text-label);
+	color: var(--t, var(--on-media));
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--t, var(--on-media)) 50%, transparent);
+}
+.chip.score.good {
+	--t: var(--score-good);
+}
+.chip.score.ok {
+	--t: var(--score-ok);
+}
+.chip.score.bad {
+	--t: var(--score-bad);
+}
+/* The AniList average: quieter, so your own score always reads first. */
+.chip.avg {
+	gap: 4px;
+	background: var(--veil-soft);
+	color: var(--on-media-2);
+}
+.chip.avg svg {
+	color: var(--score-avg);
+}
+
+/* ── Empty state (src/lib/components/EmptyState.svelte) ────── */
+.empty-state {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	padding: 56px 24px;
+	text-align: center;
+	border-radius: var(--radius);
+	background: linear-gradient(180deg, var(--surface), transparent);
+	box-shadow: inset 0 0 0 1px var(--line);
+}
+.empty-state .ic {
+	width: 56px;
+	height: 56px;
+	margin-bottom: 6px;
+	display: grid;
+	place-items: center;
+	border-radius: var(--radius-sq);
+	background: var(--accent-soft);
+	color: var(--accent-2);
+}
+.empty-state strong {
+	font-size: var(--text-title-sm);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.empty-state p {
+	max-width: 460px;
+	margin: 0;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+}
+.empty-state .act {
+	margin-top: 10px;
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.empty-state.compact {
+	padding: 28px 16px;
+	gap: 4px;
+}
+.empty-state.compact .ic {
+	width: 40px;
+	height: 40px;
+	margin-bottom: 4px;
+}
+.empty-state.compact strong {
+	font-size: var(--text-body);
+}
+.empty-state.compact p {
+	font-size: var(--text-label);
+}
+
+/* ── Error state (src/lib/components/ErrorState.svelte) ────── */
+.error-state {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 24px 24px;
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--bad) 7%, var(--surface));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 22%, transparent);
+}
+.error-state .ic {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	display: grid;
+	place-items: center;
+	border-radius: var(--radius-sq);
+	background: color-mix(in srgb, var(--bad) 16%, transparent);
+	color: var(--bad);
+}
+.error-state .txt {
+	flex: 1;
+	min-width: 0;
+	display: grid;
+	gap: 2px;
+}
+.error-state strong {
+	font-size: var(--text-body-lg);
+	font-weight: 600;
+}
+.error-state p {
+	margin: 0;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+}
+.error-state .btn {
+	flex: none;
+}
+.error-state.compact {
+	flex-wrap: wrap;
+	padding: 14px 16px;
+	gap: 12px;
+}
+.error-state.compact .txt {
+	min-width: 180px;
+}
+.error-state.compact .ic {
+	width: 36px;
+	height: 36px;
+}
+.error-state.compact strong {
+	font-size: var(--text-body);
+}
+.error-state.compact p {
+	font-size: var(--text-small);
+}
+
+/* ── Toast (src/lib/components/Toasts.svelte) ──────────────── */
+.toasts {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+}
+.toast {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 10px 10px 10px 20px;
+	border-radius: var(--radius);
+	background: var(--surface-overlay);
+	box-shadow: var(--shadow-float);
+	font-size: var(--text-body);
+	font-weight: 600;
+}
+.toast.error {
+	color: var(--bad);
+}
+.toast .undo {
+	height: var(--ctl-xs);
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--accent-soft);
+	color: var(--accent-2);
+	font-weight: 600;
+}
+.toast .undo:hover {
+	background: var(--accent-soft-2);
+}
+.toast .x {
+	display: grid;
+	place-items: center;
+	width: var(--ctl-xs);
+	height: var(--ctl-xs);
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-3);
+}
+.toast .x:hover {
+	background: var(--surface-2);
+	color: var(--fg);
+}
+
+/* ── Tooltip (src/lib/components/Tooltip.svelte) ───────────── */
+.tip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 320px;
+	padding: 6px 10px;
+	border-radius: var(--radius-key);
+	background: color-mix(in srgb, var(--surface-3) 88%, transparent);
+	backdrop-filter: var(--glass-filter);
+	box-shadow: var(--shadow-float);
+	color: var(--fg);
+	font-size: var(--text-small);
+	font-weight: 600;
+	line-height: 1.35;
+}
+.tip .kbd {
+	height: 18px;
+	min-width: 18px;
+	padding: 0 6px;
+	margin-right: -4px;
+	font-size: var(--text-caption);
+}
+
+/* ── Right-click menu (src/lib/components/QuickEdit.svelte) ── */
+.qe {
+	width: 380px;
+	max-width: 100%;
+	padding: 6px;
+	display: grid;
+	gap: 6px;
+	border-radius: var(--radius);
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	box-shadow: var(--shadow-float);
+}
+.qe .head {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	gap: 10px;
+	align-items: center;
+	padding: 6px 8px 8px;
+	border-bottom: 1px solid var(--line);
+}
+.qe .head .thumb {
+	width: 32px;
+	aspect-ratio: 2 / 3;
+	border-radius: var(--radius-key);
+	background: color-mix(in srgb, var(--c, var(--surface-3)) 35%, var(--surface-2));
+}
+.qe .head div {
+	display: grid;
+	min-width: 0;
+}
+.qe .head b {
+	font-size: var(--text-body);
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.qe .head small {
+	font-size: var(--text-small);
+	color: var(--fg-3);
+}
+/* Menu rows: a mark on the left, the label, a tick or a key on the right. */
+.qe .statuses,
+.qe .actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+}
+.qe .statuses button,
+.qe .actions button,
+.qe .actions a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: var(--ctl-sm);
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+	font-weight: 500;
+	text-align: left;
+	white-space: nowrap;
+	transition:
+		background var(--t-fast),
+		color var(--t-fast);
+}
+.qe .statuses button:hover,
+.qe .actions button:hover,
+.qe .actions a:hover {
+	background: var(--surface-2);
+	color: var(--fg);
+}
+.qe .statuses button.on {
+	background: color-mix(in srgb, var(--dot) 14%, var(--surface-2));
+	color: var(--fg);
+	font-weight: 600;
+}
+.qe .statuses i {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin: 0 4px;
+	border-radius: var(--radius-dot);
+	background: var(--dot);
+}
+.qe .statuses .tick {
+	margin-left: auto;
+	color: var(--dot);
+}
+/* Episodes and score side by side, as plain steppers. */
+.qe .edit {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	padding: 4px 0;
+}
+.qe .edit .stepper {
+	min-width: 0;
+	justify-content: center;
+}
+.qe .edit .stepper > button:first-of-type {
+	margin-right: auto;
+}
+.qe .edit .stepper > button:last-of-type {
+	margin-left: auto;
+}
+.qe .actions {
+	padding-top: 6px;
+	border-top: 1px solid var(--line);
+}
+.qe .actions svg {
+	flex: none;
+	color: var(--fg-3);
+}
+.qe .actions kbd {
+	margin-left: auto;
+	padding: 2px 7px;
+	border-radius: var(--radius-key);
+	background: var(--surface-3);
+	box-shadow: inset 0 -1px 0 var(--line-2);
+	font: 600 var(--text-caption) var(--font);
+	color: var(--fg-3);
+}
+.qe .actions .wide {
+	grid-column: 1 / -1;
+}
+.qe .actions .danger,
+.qe .actions .danger svg {
+	color: var(--bad);
+}
+.qe .actions .danger:hover {
+	background: var(--bad-soft);
+	color: var(--bad);
+}
+
+/* ── Edit dialog (src/lib/components/EntryEditor.svelte) ───── */
+.editor {
+	width: min(600px, 100%);
+	display: grid;
+	border-radius: var(--radius);
+	background: var(--surface-overlay);
+	box-shadow: var(--shadow-pop);
+	overflow: hidden;
+}
+.editor header {
+	position: relative;
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr);
+	gap: 20px;
+	align-items: end;
+	padding: 64px 24px 20px;
+	background:
+		linear-gradient(transparent, var(--surface-overlay) 92%),
+		linear-gradient(120deg, color-mix(in srgb, var(--c, var(--accent)) 45%, var(--surface-overlay)), var(--surface-overlay));
+}
+.editor header .thumb {
+	width: 64px;
+	aspect-ratio: 2 / 3;
+	border-radius: var(--radius-key);
+	background: color-mix(in srgb, var(--c, var(--surface-3)) 60%, var(--surface-2));
+	box-shadow: var(--shadow-cover);
+}
+.editor .ttl {
+	min-width: 0;
+	display: grid;
+	gap: 2px;
+}
+.editor .ttl small {
+	color: var(--fg-2);
+	font-size: var(--text-label);
+	font-weight: 600;
+}
+/* The title as on the title page: the display serif. */
+.editor h2 {
+	font-family: var(--font-display);
+	font-size: var(--text-page);
+	font-weight: 400;
+	line-height: 1.1;
+	-webkit-text-stroke: var(--display-stroke, 0) currentColor;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.editor header .x {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	background: var(--scrim-soft);
+	box-shadow: none;
+	color: var(--on-media);
+	backdrop-filter: var(--blur-media);
+}
+.editor header .x:hover {
+	background: var(--scrim);
+}
+.editor .body {
+	padding: 4px 24px 20px;
+	display: grid;
+	gap: 16px;
+}
+/* Six statuses as two even rows of three, in a segmented track: the one on is the raised thumb. */
+.editor .statuses {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2px;
+	padding: 4px;
+	border-radius: var(--radius);
+	background: var(--seg-track);
+}
+.editor .statuses button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: var(--ctl-md);
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	transition:
+		background var(--t-med) var(--ease-out),
+		color var(--t-fast);
+}
+.editor .statuses button:hover {
+	color: var(--fg);
+}
+.editor .statuses button.on {
+	background: color-mix(in srgb, var(--dot) 14%, var(--seg-thumb));
+	color: var(--fg);
+	box-shadow: var(--seg-thumb-shadow);
+}
+.editor .statuses i {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-dot);
+	background: var(--dot);
+}
+/* Rows like Settings: the name on the left, its control on the right, a hairline between. */
+.editor .box {
+	display: grid;
+	padding: 0 16px;
+	border-radius: var(--radius);
+	background: var(--surface-box);
+}
+.editor .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	min-height: 56px;
+	padding: 8px 0;
+}
+.editor .row + .row {
+	border-top: 1px solid var(--line);
+}
+.editor .name {
+	display: grid;
+	font-weight: 600;
+	color: var(--fg);
+}
+.editor .name small {
+	font-size: var(--text-small);
+	font-weight: 400;
+	color: var(--fg-3);
+}
+/* Every stepper of the form the same width, so their − and + line up down the rows. */
+.editor .row .stepper {
+	min-width: 148px;
+	justify-content: space-between;
+}
+.editor footer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 24px;
+	border-top: 1px solid var(--line);
+}
+.editor footer .push {
+	margin-left: auto;
+}
+
+/* ── Logo (src/lib/components/Logo.svelte) ─────────────────── */
+.logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 600;
+	font-size: var(--text-title);
+	letter-spacing: -0.03em;
+}
+.logo .zero {
+	background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-delay: 0ms !important;
+		transition-duration: 1ms !important;
+	}
+}

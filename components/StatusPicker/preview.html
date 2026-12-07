@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>StatusPicker — preview</title>
+<style>body{padding:24px;} .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;} .stack{display:grid;gap:16px;} .lbl{font-size:13px;color:var(--fg-3);}</style>
+</head>
+<body>
+<div class="row" style="align-items:flex-start;gap:24px">
+<div class="stack" style="justify-items:start">
+<button class="status-current" style="--dot:var(--st-CURRENT)"><i class="status-dot"></i>Watching<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></button>
+<button class="status-current" style="--dot:var(--st-COMPLETED)"><i class="status-dot"></i>Completed<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></button>
+<button class="status-current empty">+ Add to list<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></button>
+</div>
+<div class="menu status-menu"><button style="--dot:var(--st-CURRENT)" class="on"><i class="status-dot"></i>Watching<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button><button style="--dot:var(--st-REPEATING)"><i class="status-dot"></i>Rewatching</button><button style="--dot:var(--st-COMPLETED)"><i class="status-dot"></i>Completed</button><button style="--dot:var(--st-PAUSED)"><i class="status-dot"></i>Paused</button><button style="--dot:var(--st-DROPPED)"><i class="status-dot"></i>Dropped</button><button style="--dot:var(--st-PLANNING)"><i class="status-dot"></i>Planning</button></div>
+</div>
+</body>
+</html>
