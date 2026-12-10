@@ -1,6 +1,6 @@
 # Icon
 
-Sixty-two icons on a 24×24 grid, drawn with round caps and joins at one optical stroke and coloured by the text around them.
+Seventy icons on a 24×24 grid, drawn with round caps and joins at one optical stroke and coloured by the text around them.
 
 ## When to use
 - Every icon of the interface comes from this set: navigation, menus, controls, the player, empty and error states. Only logos and a few animated marks are drawn in place.
@@ -19,4 +19,4 @@ Sixty-two icons on a 24×24 grid, drawn with round caps and joins at one optical
 
 ## Source
 
-Static rendition hand-written from `src/lib/components/Icon.svelte`. The live component is Svelte 5; the preview uses the same class names and values through `components/bundle.css`.
+Static rendition hand-written from `web/src/lib/components/Icon.svelte` (Fairy-Jeux/cine). The live component is Svelte 5; the preview uses the same class names and values through `components/bundle.css`.

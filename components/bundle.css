@@ -1,13 +1,12 @@
-/* Anib0se components — a static rendition of the app's styles (Zéro, main@5038141, colours main@fb6ecdc).
+/* Anib0se components — a static rendition of the app's styles (Zéro, Fairy-Jeux/cine web/, main@3a268f7).
    The shared pieces (.btn, .kbd, .st, .frost, .field, .pills, .eyebrow, .skeleton, .spinner, .cards, .rise)
-   are copied from src/app.css; the rest re-scopes the <style> blocks of the Svelte components named above
+   are copied from web/src/app.css; the rest re-scopes the <style> blocks of the Svelte components named above
    each section. Every value comes from tokens.json through var(--…). */
 
 :root {
 	/* The app's own names for the interface family and the tunings that are not tokens here. */
 	--font: var(--font-ui);
 	--text-adjust: 0.55;
-	--display-stroke: 0.016em;
 	/* The one brand light: flat, no gradient on a button or a bar. */
 	--brand-bar: var(--accent);
 }
@@ -20,7 +19,8 @@ html {
 	line-height: 1.5;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
-	/* Never fake a bold: nothing is heavier than 600, and Instrument Serif has a single weight. */
+	/* Never fake a bold: nothing is heavier than 600, Instrument Serif has a single weight, and no text-stroke
+	   thickens or outlines a text (a stroke is a fake bold too). */
 	font-synthesis-weight: none;
 	scrollbar-color: var(--surface-3) transparent;
 	caret-color: var(--accent);
@@ -972,123 +972,141 @@ textarea.field {
 	font-size: var(--text-caption);
 }
 
-/* ── Right-click menu (src/lib/components/QuickEdit.svelte) ── */
-.qe {
-	width: 380px;
-	max-width: 100%;
+/* ── Right-click menu (src/app.css .cm; QuickEdit.svelte, ContextMenu.svelte) ──
+   The same menu on both sides of the site: QuickEdit for an anime or a manga, ContextMenu for a film, a series,
+   a Jellyfin episode, a link or the page. A head (cover, title, kind), then rows two by two (a mark, the label,
+   a key on the right), filets between the groups, the hint at the foot. In the app it is position: fixed at the
+   pointer; here it sits in the flow. */
+.cm {
+	position: relative;
+	z-index: 150;
+	width: 360px;
+	max-width: calc(100vw - 16px);
+	max-height: calc(100vh - 16px);
+	overflow-y: auto;
 	padding: 6px;
 	display: grid;
-	gap: 6px;
+	gap: 2px;
 	border-radius: var(--radius);
 	background: var(--glass);
 	backdrop-filter: var(--glass-filter);
 	box-shadow: var(--shadow-float);
+	outline: none;
+	text-align: left;
+	user-select: none;
+	scrollbar-width: none;
 }
-.qe .head {
+.cm-head {
 	display: grid;
 	grid-template-columns: 32px minmax(0, 1fr);
 	gap: 10px;
 	align-items: center;
-	padding: 6px 8px 8px;
-	border-bottom: 1px solid var(--line);
+	padding: 6px 8px 6px;
 }
-.qe .head .thumb {
+.cm-head.bare {
+	grid-template-columns: minmax(0, 1fr);
+}
+.cm-head img {
 	width: 32px;
 	aspect-ratio: 2 / 3;
+	object-fit: cover;
 	border-radius: var(--radius-key);
-	background: color-mix(in srgb, var(--c, var(--surface-3)) 35%, var(--surface-2));
+	background: var(--surface-3);
 }
-.qe .head div {
+.cm-head > div {
 	display: grid;
 	min-width: 0;
 }
-.qe .head b {
+.cm-head b {
 	font-size: var(--text-body);
 	font-weight: 600;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-.qe .head small {
+.cm-head small {
 	font-size: var(--text-small);
 	color: var(--fg-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
-/* Menu rows: a mark on the left, the label, a tick or a key on the right. */
-.qe .statuses,
-.qe .actions {
+.cm hr {
+	margin: 4px 2px;
+	border: 0;
+	border-top: 1px solid var(--line);
+}
+.cm-grid {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: 2px;
 }
-.qe .statuses button,
-.qe .actions button,
-.qe .actions a {
+.cm-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+	min-width: 0;
 	height: var(--ctl-sm);
 	padding: 0 10px;
 	border: 0;
 	border-radius: var(--radius);
 	background: none;
 	color: var(--fg-2);
+	font: inherit;
 	font-size: var(--text-body);
 	font-weight: 500;
 	text-align: left;
 	white-space: nowrap;
+	cursor: pointer;
 	transition:
 		background var(--t-fast),
-		color var(--t-fast);
+		color var(--t-fast),
+		transform var(--t-fast) var(--ease-out);
 }
-.qe .statuses button:hover,
-.qe .actions button:hover,
-.qe .actions a:hover {
+.cm-row > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.cm-row:hover,
+.cm-row:focus-visible {
 	background: var(--surface-2);
 	color: var(--fg);
+	outline: none;
 }
-.qe .statuses button.on {
-	background: color-mix(in srgb, var(--dot) 14%, var(--surface-2));
-	color: var(--fg);
-	font-weight: 600;
+.cm-row:active {
+	transform: scale(0.98);
 }
-.qe .statuses i {
-	flex: none;
-	width: 8px;
-	height: 8px;
-	margin: 0 4px;
-	border-radius: var(--radius-dot);
-	background: var(--dot);
-}
-.qe .statuses .tick {
-	margin-left: auto;
-	color: var(--dot);
-}
-/* Episodes and score side by side, as plain steppers. */
-.qe .edit {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 6px;
-	padding: 4px 0;
-}
-.qe .edit .stepper {
-	min-width: 0;
-	justify-content: center;
-}
-.qe .edit .stepper > button:first-of-type {
-	margin-right: auto;
-}
-.qe .edit .stepper > button:last-of-type {
-	margin-left: auto;
-}
-.qe .actions {
-	padding-top: 6px;
-	border-top: 1px solid var(--line);
-}
-.qe .actions svg {
+.cm-row svg {
 	flex: none;
 	color: var(--fg-3);
 }
-.qe .actions kbd {
+.cm-row.wide {
+	grid-column: 1 / -1;
+}
+.cm-row.on {
+	color: var(--fg);
+}
+.cm-row.on svg {
+	color: var(--accent-2);
+}
+/* Watch leads the menu, in the colour of the Watch buttons. */
+.cm-row.watch {
+	color: var(--fg);
+	font-weight: 600;
+}
+.cm-row.watch svg {
+	color: var(--jellyfin-watch);
+}
+.cm-row.danger,
+.cm-row.danger svg {
+	color: var(--bad);
+}
+.cm-row.danger:hover,
+.cm-row.danger:focus-visible {
+	background: var(--bad-soft);
+}
+.cm-row kbd {
 	margin-left: auto;
 	padding: 2px 7px;
 	border-radius: var(--radius-key);
@@ -1097,16 +1115,54 @@ textarea.field {
 	font: 600 var(--text-caption) var(--font);
 	color: var(--fg-3);
 }
-.qe .actions .wide {
-	grid-column: 1 / -1;
+.cm-label {
+	padding: 6px 10px 4px;
+	font-size: var(--text-small);
+	font-weight: 500;
+	color: var(--fg-3);
 }
-.qe .actions .danger,
-.qe .actions .danger svg {
-	color: var(--bad);
+.cm-hint {
+	padding: 4px 10px 2px;
+	font-size: var(--text-caption);
+	color: var(--fg-3);
+	text-align: center;
 }
-.qe .actions .danger:hover {
-	background: var(--bad-soft);
-	color: var(--bad);
+/* QuickEdit's own parts (an anime or a manga): the six statuses with their dot, episodes and score. */
+.cm .statuses .on {
+	background: color-mix(in srgb, var(--dot) 14%, var(--surface-2));
+	font-weight: 600;
+}
+.cm .statuses i {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin: 0 4px;
+	border-radius: var(--radius-dot);
+	background: var(--dot);
+}
+.cm .statuses .tick {
+	margin-left: auto;
+	color: var(--dot);
+}
+.cm .edit {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	padding: 4px 0;
+}
+.cm .edit .stepper {
+	min-width: 0;
+	padding: 0 4px;
+	justify-content: center;
+}
+.cm .edit .stepper > button:first-of-type {
+	margin-right: auto;
+}
+.cm .edit .stepper > button:last-of-type {
+	margin-left: auto;
+}
+.cm .cm-hint {
+	margin: 2px 0 0;
 }
 
 /* ── Edit dialog (src/lib/components/EntryEditor.svelte) ───── */
@@ -1152,7 +1208,6 @@ textarea.field {
 	font-size: var(--text-page);
 	font-weight: 400;
 	line-height: 1.1;
-	-webkit-text-stroke: var(--display-stroke, 0) currentColor;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;

@@ -115,7 +115,15 @@
     "tv.svg",
     "book.svg",
     "leaf.svg",
-    "cube.svg"
+    "cube.svg",
+    "pipette.svg",
+    "link.svg",
+    "grip.svg",
+    "note.svg",
+    "heart.svg",
+    "face-happy.svg",
+    "face-meh.svg",
+    "face-sad.svg"
    ],
    "files": {
     "list.svg": {
@@ -489,6 +497,54 @@
      "blob": "2d290114a4e202b9dc782d01d52a2885",
      "size": 254,
      "type": "image/svg+xml"
+    },
+    "pipette.svg": {
+     "name": "pipette.svg",
+     "blob": "c269a620962e4a7f107700fd5b3893cf",
+     "size": 315,
+     "type": "image/svg+xml"
+    },
+    "link.svg": {
+     "name": "link.svg",
+     "blob": "150df8a27444f9731810c2f8f6e93840",
+     "size": 315,
+     "type": "image/svg+xml"
+    },
+    "grip.svg": {
+     "name": "grip.svg",
+     "blob": "6b8a98590bb19d51959bab5a85fbddee",
+     "size": 251,
+     "type": "image/svg+xml"
+    },
+    "note.svg": {
+     "name": "note.svg",
+     "blob": "14bfce84d9e2eb08fbd8670db51e0719",
+     "size": 286,
+     "type": "image/svg+xml"
+    },
+    "heart.svg": {
+     "name": "heart.svg",
+     "blob": "9fd411705fda2dfda6bfdb740c0d1ea2",
+     "size": 322,
+     "type": "image/svg+xml"
+    },
+    "face-happy.svg": {
+     "name": "face-happy.svg",
+     "blob": "9420bf7f3c014fb7cb87eb37af06f0d2",
+     "size": 275,
+     "type": "image/svg+xml"
+    },
+    "face-meh.svg": {
+     "name": "face-meh.svg",
+     "blob": "9bd2b589af0a9debfd1ae9ad08775a7d",
+     "size": 261,
+     "type": "image/svg+xml"
+    },
+    "face-sad.svg": {
+     "name": "face-sad.svg",
+     "blob": "8b8792b3ee95346c51c079f158b42ab4",
+     "size": 277,
+     "type": "image/svg+xml"
     }
    }
   }
@@ -500,8 +556,8 @@
  },
  "lastChange": {
   "by": "Marcel",
-  "at": "2026-11-20T22:37:55Z",
-  "via": "GitHub · B0SEmc/anib0se@fb6ecdc",
-  "note": "Colours: the new site blue, flat buttons and bars, one family for roles, every colour named"
+  "at": "2026-12-10T22:30:00Z",
+  "via": "GitHub · Fairy-Jeux/cine@3a268f7 (web/)",
+  "note": "No text-stroke (fake bold) anywhere; Home head without greeting; one right-click menu (.cm) for the whole site; sections in your order; bars above page transitions; roles at chroma 0.16; 8 new icons"
  }
 }
