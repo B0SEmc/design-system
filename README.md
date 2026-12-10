@@ -46,7 +46,7 @@ Two layers. A numbered neutral ramp, `nuit-0` to `nuit-10`, only defines the tok
 
 - `good`, `warn`, `severe`, `bad`, `done`, `pink`: each a colour for text and marks, with a faint fill (`good-soft`, `warn-soft`, `bad-soft`) and a border (`accent-line`, `bad-line`) mixed from it.
 - The six statuses (`st-CURRENT`, `st-REPEATING`, `st-COMPLETED`, `st-PAUSED`, `st-DROPPED`, `st-PLANNING`) are always drawn by the StatusLabel: a dot and the word. Dropped stays pink, always.
-- **One family.** Roles, statuses, presets and profile colours share the accent's lightness and chroma in dark (oklch ~0.78 / 0.13); in light the same hues go as deep as 4.5:1 requires. Watching is `accent-2`'s blue, so the status belongs to the brand.
+- **One family.** Roles, statuses, presets and profile colours share the accent's chroma in dark (oklch lightness 0.71 to 0.83, chroma ~0.16; only the hue changes, yellow and orange kept lighter so they never turn brown); in light the same hues go as deep as 4.5:1 requires. Watching is `accent-2`'s blue, so the status belongs to the brand.
 - Roles and statuses are text too (status labels, scores, errors): each reads at 4.5:1 or better on every surface up to `surface-3` and on its own 13% tint, in both themes. In light that makes them deeper (Paused is olive, Planning a burnt orange).
 - The score colours on covers (`score-good`, `score-ok`, `score-bad`, `score-avg`) are the same in both themes: a cover is dark whatever the theme.
 
@@ -60,17 +60,19 @@ Over a cover, a banner, a trailer or the player, whatever the theme, and nothing
 - the page's own night in `veil-soft`, `veil`, `veil-strong` (captions of cover cards, the backdrop of a dialog);
 - scores on a cover in `score-good`, `score-ok`, `score-bad`, `score-avg`; dark type on a bright fill in `ink`.
 
-**A colour taken from a title** (AniList's cover colour) is one fixed colour, never a gradient, first brought into the family by `tone()` (`src/lib/css.ts`: `oklch(from c var(--tone-l) min(c, var(--tone-c)) h)`, so a neon or muddy cover colour lands at the accent's lightness and never above its chroma; `tone-l` is 0.78 in dark, 0.5 in light). It is lightened towards `on-media` when it must read over a picture or a video: the title in the player is that colour mixed 72% with `on-media`. Never place brand colour over the art. `jellyfin-1`, `jellyfin-2`, `jellyseerr-1` and `jellyseerr-2` are third-party colours, only on their own marks; the Watch and Request buttons wear `jellyfin-watch` and `jellyseerr`, those hues brought to the accent's lightness and chroma.
+**A colour taken from a title** (AniList's cover colour) is one fixed colour, never a gradient, first brought into the family by `tone()` (`src/lib/css.ts`: `oklch(from c var(--tone-l) min(c, var(--tone-c)) h)`, so a neon or muddy cover colour lands at the accent's lightness and never above its chroma; `tone-l` is 0.78 in dark, 0.5 in light, and `tone-c` 0.16). It is lightened towards `on-media` when it must read over a picture or a video: the title in the player is that colour mixed 72% with `on-media`. Never place brand colour over the art. `jellyfin-1`, `jellyfin-2`, `jellyseerr-1` and `jellyseerr-2` are third-party colours, only on their own marks; the Watch and Request buttons wear `jellyfin-watch` and `jellyseerr`, those hues brought to the accent's lightness and chroma.
 
 ## Typography
 
 - **Be Vietnam Pro** (family `ui`) sets the whole interface: labels, buttons, names, numbers, sub-section titles. **Schibsted Grotesk** (family `text`) sets only long reading text (synopses, descriptions, bios, posts) in the `reading` style, with `font-size-adjust: 0.55`. **Instrument Serif** (family `display`) is an editorial accent for big titles only, never dense interface; its single weight is 400, with italic for an emphasised word. **Cabinet Grotesk** (family `mid`) sits between the two: a headline face with more character than the interface font, without being an accent like the serif. It sets every section title (`mid`, 24px; `mid-sm`, 20px, for the sections of Settings), never below 20px, never stylised (no italics, gradients or stroke), at 500 or 600.
 - **Never above 600.** Weights are 400, 500 and 600; hierarchy comes from size and colour, not from weight. The 600 face covers 600 to 900, so a browser bold stays at 600, and nothing is ever faux-bolded (`font-synthesis-weight: none`).
+- **Never a text-stroke.** `-webkit-text-stroke` is a fake bold too: no text is thickened or outlined by a stroke, the serif included (Marcel, 2026-12-10). Instrument Serif stays at its single weight, 400, as drawn.
 - **The heading rule.** The page title, one per page, is `display` (Instrument Serif, 54px). Every section title is `mid` (Cabinet Grotesk 600, 24px), on Home as elsewhere; the count beside it stays in Be Vietnam Pro. Sub-section titles inside a popup or a panel stay `title` (Be Vietnam Pro, 20px). The serif never goes lower than the page title, a sheet or dialog title (`page`) or a title's own name (`display-sm`). No kicker above a heading; `eyebrow` only labels a group in a sidebar or a panel.
 - Sizes always come from the scale: `text-caption` 12, `text-small` 13, `text-label` 14, `text-body` 15, `text-body-lg` 16, `text-title-sm` 17, `text-title` 20, `text-title-lg` 24, `text-page` 30, `text-display-sm` 40, `text-display` 54, `text-display-lg` 64.
 - Headings tighten as they grow (−0.01em to −0.02em) at line height 1.15; display titles sit at 1.05.
 - **Moving numbers.** The interface font has no tabular figures, so `tabular-nums` does nothing and is not written. A countdown puts each digit in a cell 0.72em wide; a number that counts up reserves the width of its final value from the start.
 - Summary figures are written in a line, separated by a hairline (`line-2`), not in boxes.
+- **Home has no greeting.** Both Homes, anime and films and series, open on the same head (HomeHead): the date, then the summary figures, in one column at the left, with no box and no serif "Good evening". The page title stays for screen readers only. The Home backdrop sits behind that head and fades out before the first section, so no card ever rests on a loaded picture.
 
 ## Spacing and sizes
 
@@ -110,14 +112,15 @@ Over a cover, a banner, a trailer or the player, whatever the theme, and nothing
 - **No bounce anywhere**: nothing overshoots, things slow down and settle.
 - Lists rise in: 10px up and faded in over 360ms, staggered 22ms per item (`.rise` with `--i`, capped at 20).
 - The segmented-control thumb glides edge by edge over 300ms and keeps its colour while it moves.
-- Page changes use view transitions: between tabs the old page slides out 36px the way the bar reads and the new one follows 90ms later; elsewhere a short fade and 8px rise. The header stays live.
-- The Animations setting has three levels: Full is the reference; Brisk plays the same motion sooner done (a page change in about 220ms, the entrance cascade in 8 steps of 12ms); Reduced, like the system's own setting, cuts every animation and transition to 1ms.
+- Page changes use view transitions: between tabs the old page slides out 36px the way the bar reads and the new one follows 90ms later; elsewhere a short fade and 8px rise. The site bar and the phone tab bar stay put above the moving page, live: each is captured under its own transition name (`nav`, `tabbar`), drawn above the page's picture and never animated, so the bar never blinks on a tab change and its tab highlight still glides. Any new element fixed above the page follows that pattern.
+- The Animations setting has three levels: Full is the reference; Brisk plays the same motion sooner done (a page change in about 220ms, the entrance cascade in 8 steps of 12ms); Reduced, like the system's own setting, moves nothing but keeps fades and colour changes (`--calm-props`: opacity, colours, borders, shadows), so a change of state still reads.
 
 ## Layout
 
 - **Full grids.** A preview shelf shows exactly one full row, never a started one. Short groups share one grid instead of taking a row each.
 - **Cards of different heights** pack into columns (statistics) or share the height of their row: never a hole under a short card.
 - **Long lists.** The title of the section being read stays stuck under the bar, on a piece of glass no wider than itself (name, count, fold), and an `accent` mark follows the section on screen in the sidebar.
+- **Sections in your order.** The sections of both Homes and both Search pages can be reordered and hidden in Settings › Sections (a handle to drag or ↑ ↓, a switch to hide, Default order), with a quiet "Customize this page" link at the foot of each page. A page keeps its markup: each section takes `style:order` inside a flex column (`.arranged`); a new section is added to the list of sections of its page, or it lands after the ones you placed.
 - **The calendar** is a grid by day with a live "now" line.
 - **The title popup** is up to 1480px wide on a large screen. Its previous and next arrows always stay outside it, with 80px kept on each side on a narrower window.
 
@@ -133,11 +136,12 @@ One breakpoint, `max-width: 760px`. The desktop does not change.
 
 ## Iconography
 
-- The app's own set of 62 icons (Assets › Icons, component Icon): a 24×24 grid, round caps and joins, coloured by `currentColor`. No icon font, no emoji.
+- The app's own set of 70 icons (Assets › Icons, component Icon): a 24×24 grid, round caps and joins, coloured by `currentColor`. No icon font, no emoji.
 - **One optical stroke**: 1.6px on screen whatever the size, so `stroke-width` is 1.6 × 24 ÷ size (2.4 at 16px, 1.92 at 20px, 1.6 at 24px). Sizes are 16, 20 or 24px. Solid shapes (play, pause, next, previous, more, star, heart, bookmark) are filled and have no stroke.
 - Draw − + ← → × as icon paths, not text: a text glyph sits off-centre in the interface font.
 - In states, an icon sits in a rounded-square tile (`radius-sq`): `accent-soft` / `accent-2` for empty, `bad` at 16% / `bad` for errors.
 - Menu rows put an icon or a status dot on the left, the label, and a tick or a key on the right.
+- **One right-click menu for the whole site** (QuickEdit): the same `.cm` menu for an anime, a manga, a film, a series, a Jellyfin episode, a link or the page, in the same order (Watch first, then Preview, Title page, New tab, Copy link, then the list, then Edit…, AniList, Reset, Remove). Reset takes two clicks; Remove takes one and offers Undo.
 
 ## Imagery
 
@@ -146,7 +150,7 @@ One breakpoint, `max-width: 760px`. The desktop does not change.
 
 ## Not synced
 
-- Components are static renditions in `components/bundle.css`, hand-written from the Svelte sources at `main@5038141`, colours resynced to `main@fb6ecdc`; there is no JavaScript bundle, so previews do not open menus, glide or animate. Larger screens (the title popup, list pages, statistics, the Jellyfin player, the command palette, Home, the calendar) are not carded.
-- Derived values written out as plain colours here, because a token cannot hold a mix: `accent-line`, `good-soft`, `warn-soft`, `bad-soft`, `bad-line`, `veil-soft`, `veil`, `veil-strong`, `nav-bg`, `glass` (each a colour mixed with transparent in the source, exact here) and `score-good`, `score-ok`, `score-bad`, `score-avg` (a role colour lifted towards white, rounded to the nearest step).
-- Kept in the stylesheet, not as tokens: `--brand-bar` (= `accent`), `--tone-l` and `--tone-c` (0.78 / 0.13 in dark, 0.5 in light: the target of `tone()`), `--hue-track` (the hue strip of the colour picker), `--font` (= `font-ui`), `--text-adjust` (0.55) and `--display-stroke` (0.016em, the hairline that thickens Instrument Serif where it reads thin).
+- Components are static renditions in `components/bundle.css`, hand-written from the Svelte sources, now in `web/` of the Fairy-Jeux/cine repository (Anib0se lives there since 2026-12-07), resynced to `main@3a268f7`; there is no JavaScript bundle, so previews do not open menus, glide or animate. Larger screens (the title popup, list pages, statistics, the Jellyfin player, the command palette, Home, the calendar) are not carded.
+- Derived values written out as plain colours here, because a token cannot hold a mix: `accent-line`, `good-soft`, `warn-soft`, `bad-soft`, `bad-line`, `veil-soft`, `veil`, `veil-strong`, `nav-bg`, `glass` (each a colour mixed with transparent in the source, exact here).
+- Kept in the stylesheet, not as tokens: `--brand-bar` (= `accent`), `--tone-l` and `--tone-c` (0.78 / 0.16 in dark, 0.5 in light: the target of `tone()`), `--hue-track` (the hue strip of the colour picker), `--font` (= `font-ui`), `--text-adjust` (0.55), `--calm-props` (what Reduced motion keeps) and `--cover-behind` (the fixed pink of the "N episodes to catch up" badge on a cover, « Encore N épisodes » in French).
 - Fonts carry the Latin subset of Schibsted Grotesk and Instrument Serif only; Be Vietnam Pro is the app's full file.
