@@ -1,4 +1,4 @@
-/* Anib0se components — a static rendition of the app's styles (Zéro, Fairy-Jeux/cine web/, main@3a268f7).
+/* Anib0se components — a static rendition of the app's styles (Zéro, Fairy-Jeux/cine web/, main@5e4fe97).
    The shared pieces (.btn, .kbd, .st, .frost, .field, .pills, .eyebrow, .skeleton, .spinner, .cards, .rise)
    are copied from web/src/app.css; the rest re-scopes the <style> blocks of the Svelte components named above
    each section. Every value comes from tokens.json through var(--…). */
@@ -70,8 +70,9 @@ h3 {
 }
 
 /* ── Button (src/app.css .btn) ─────────────────────────────── */
-/* Sizes: .xs 28, .small 32, default 38, .big 48. Variants: default (a cut control), .primary (flat
-   accent-fill, dark text), .ghost (no fill until hovered), .danger (red word, red fill on hover), .icon (a square). */
+/* One .btn, three axes. Size: .xs 28, .small 32, default 38, .big 48. Variant: default (a cut control), .primary
+   (flat accent-fill, on-accent text), .ghost (no fill until hovered), .danger (red word, red fill on hover), .link
+   (a text action). Shape: .icon (a square, any size). State: disabled, aria-busy. */
 .btn {
 	position: relative;
 	display: inline-flex;
@@ -84,14 +85,14 @@ h3 {
 	border-radius: var(--radius);
 	background: var(--surface-2);
 	box-shadow: var(--shadow-ctl);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	font-size: var(--text-body);
 	white-space: nowrap;
 	transition:
-		background var(--t-fast),
+		background var(--t-fast) var(--ease-out),
 		box-shadow var(--t-med) var(--ease-out),
 		transform var(--t-fast) var(--ease-out),
-		opacity var(--t-fast);
+		opacity var(--t-fast) var(--ease-out);
 }
 .btn:hover {
 	background: var(--surface-3);
@@ -112,9 +113,9 @@ h3 {
 		inset 0 1px 0 var(--btn-lip),
 		var(--shadow-btn);
 	transition:
-		filter var(--t-fast),
+		filter var(--t-fast) var(--ease-out),
 		transform var(--t-fast) var(--ease-out),
-		opacity var(--t-fast);
+		opacity var(--t-fast) var(--ease-out);
 }
 .btn.primary:hover {
 	background: var(--accent-fill);
@@ -170,6 +171,54 @@ h3 {
 .btn.icon.small {
 	width: var(--ctl-sm);
 }
+.btn.icon.xs {
+	width: var(--ctl-xs);
+}
+.btn.icon.big {
+	width: var(--ctl-lg);
+}
+/* A text action in the accent: no box, no height of its own, the size of the text around it. */
+.btn.link {
+	height: auto;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--accent-2);
+	font-size: inherit;
+}
+.btn.link:hover {
+	background: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.btn.link:active {
+	transform: none;
+}
+/* Busy: the label keeps the width and hides, a ring turns in its place. Clicks wait. */
+.btn[aria-busy='true'] {
+	color: transparent;
+	pointer-events: none;
+	opacity: 1;
+}
+.btn[aria-busy='true'] > * {
+	visibility: hidden;
+}
+.btn[aria-busy='true']::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 16px;
+	height: 16px;
+	margin: auto;
+	border: 2px solid var(--surface-3);
+	border-top-color: var(--accent);
+	border-radius: 50%;
+	animation: spin 800ms linear infinite;
+}
+.btn.primary[aria-busy='true']::after {
+	border-color: color-mix(in srgb, var(--on-accent) 30%, transparent);
+	border-top-color: var(--on-accent);
+}
 
 /* ── Kbd (src/app.css .kbd) ────────────────────────────────── */
 .kbd,
@@ -183,7 +232,7 @@ kbd.k {
 	background: var(--surface-3);
 	box-shadow: inset 0 -1px 0 var(--line-2);
 	color: var(--fg-3);
-	font: 600 var(--text-caption) var(--font);
+	font: var(--w-strong) var(--text-caption) var(--font);
 	line-height: 1;
 }
 
@@ -196,10 +245,9 @@ kbd.k {
 	padding: 0 8px;
 	border-radius: var(--radius-key);
 	background: color-mix(in srgb, var(--c, var(--fg-3)) 13%, transparent);
-	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--fg-3)) 30%, transparent);
 	color: var(--c, var(--fg-2));
 	font-size: var(--text-small);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	white-space: nowrap;
 }
 .st::before {
@@ -227,7 +275,7 @@ kbd.k {
 	background: var(--bg-inset);
 	box-shadow: 0 0 0 1px var(--border) inset;
 	outline: none;
-	transition: box-shadow var(--t-fast);
+	transition: box-shadow var(--t-fast) var(--ease-out);
 }
 textarea.field {
 	height: auto;
@@ -242,13 +290,62 @@ textarea.field {
 	color: var(--fg-4);
 }
 
+/* A labelled control (src/lib/components/Field.svelte): the label above, the control, then the error or the hint. */
+.form-field {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+.form-label {
+	color: var(--fg-2);
+	font-size: var(--text-small);
+	font-weight: var(--w-medium);
+}
+.form-label i {
+	font-style: normal;
+	font-weight: var(--w-regular);
+	color: var(--fg-3);
+}
+.form-hint,
+.form-error {
+	font-size: var(--text-small);
+	color: var(--fg-3);
+}
+.form-error {
+	color: var(--bad);
+}
+
+/* ── Confirm (src/lib/components/ConfirmDialog.svelte) ─────── */
+.confirm {
+	width: min(440px, 100%);
+	padding: 24px;
+	border-radius: var(--radius);
+	background: var(--surface-overlay);
+	box-shadow: var(--shadow-pop);
+}
+.confirm h2 {
+	font-size: var(--text-title-sm);
+	font-weight: var(--w-strong);
+}
+.confirm p {
+	margin: 8px 0 0;
+	color: var(--fg-2);
+	font-size: var(--text-body);
+}
+.confirm footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}
+
 /* ── Text helpers (src/app.css) ────────────────────────────── */
 .muted {
 	color: var(--fg-2);
 }
 .eyebrow {
 	font-size: var(--text-small);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--fg-3);
@@ -287,11 +384,11 @@ textarea.field {
 	background: none;
 	color: var(--fg-2);
 	font-size: var(--text-label);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	white-space: nowrap;
 	transition:
 		background var(--t-med) var(--ease-out),
-		color var(--t-fast);
+		color var(--t-fast) var(--ease-out);
 }
 .pills button:hover,
 .pills a:hover {
@@ -336,7 +433,7 @@ textarea.field {
 @keyframes rise {
 	from {
 		opacity: 0;
-		transform: translateY(10px);
+		transform: translateY(14px);
 	}
 }
 
@@ -365,11 +462,11 @@ textarea.field {
 	background: var(--surface-2);
 	box-shadow: var(--shadow-ctl);
 	font-size: var(--text-body);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	text-align: left;
 	transition:
-		box-shadow var(--t-fast),
-		background var(--t-fast);
+		box-shadow var(--t-fast) var(--ease-out),
+		background var(--t-fast) var(--ease-out);
 }
 .select-trigger:hover {
 	background: var(--surface-3);
@@ -411,7 +508,7 @@ textarea.field {
 	background: none;
 	color: var(--fg-2);
 	font-size: var(--text-body);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	text-align: left;
 	white-space: nowrap;
 }
@@ -440,10 +537,10 @@ textarea.field {
 	box-shadow:
 		inset 0 0 0 1px color-mix(in srgb, var(--dot) 30%, transparent),
 		inset 0 1px 0 var(--edge-light);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	font-size: var(--text-body);
 	transition:
-		background var(--t-fast),
+		background var(--t-fast) var(--ease-out),
 		transform var(--t-fast) var(--ease-out);
 }
 .status-current:hover {
@@ -500,7 +597,7 @@ textarea.field {
 .stepper .lbl {
 	margin-right: 6px;
 	font-size: var(--text-label);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	color: var(--fg-2);
 }
 .stepper button {
@@ -514,9 +611,9 @@ textarea.field {
 	background: none;
 	color: var(--fg-2);
 	transition:
-		background var(--t-fast),
-		backdrop-filter var(--t-fast),
-		color var(--t-fast),
+		background var(--t-fast) var(--ease-out),
+		backdrop-filter var(--t-fast) var(--ease-out),
+		color var(--t-fast) var(--ease-out),
 		transform var(--t-fast) var(--ease-out);
 }
 .stepper button:hover:not(:disabled) {
@@ -537,10 +634,10 @@ textarea.field {
 	border-radius: var(--radius);
 	background: none;
 	color: var(--fg);
-	font: 600 var(--text-body-lg) var(--font);
+	font: var(--w-medium) var(--text-body-lg) var(--font);
 	text-align: center;
 	outline: none;
-	transition: background var(--t-fast);
+	transition: background var(--t-fast) var(--ease-out);
 }
 /* A numeric field hollows under the pointer rather than brightening. */
 .stepper input:hover,
@@ -553,7 +650,7 @@ textarea.field {
 .stepper .of {
 	margin: 0 2px 0 -2px;
 	color: var(--fg-3);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	white-space: nowrap;
 }
 /* The score: tinted by its tier (set .good, .ok or .bad). */
@@ -563,7 +660,7 @@ textarea.field {
 	box-shadow:
 		inset 0 0 0 1px color-mix(in srgb, var(--t) 22%, var(--border)),
 		inset 0 1px 0 var(--edge-light);
-	transition: background var(--t-med);
+	transition: background var(--t-med) var(--ease-out);
 }
 .stepper.score.good {
 	--t: var(--good);
@@ -600,7 +697,7 @@ textarea.field {
 	height: 22px;
 	border-radius: 999px;
 	background: var(--surface-3);
-	transition: background var(--t-fast);
+	transition: background var(--t-fast) var(--ease-out);
 }
 .switch > span::after {
 	content: '';
@@ -666,7 +763,7 @@ textarea.field {
 	color: var(--on-media);
 }
 .cover-card .t {
-	font-weight: 600;
+	font-weight: var(--w-strong);
 	font-size: var(--text-body);
 	line-height: 1.3;
 	display: -webkit-box;
@@ -728,10 +825,10 @@ textarea.field {
 	background: color-mix(in srgb, var(--surface-2) 72%, transparent);
 	color: var(--on-media);
 	font-size: var(--text-small);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	transition:
-		background var(--t-fast),
-		color var(--t-fast),
+		background var(--t-fast) var(--ease-out),
+		color var(--t-fast) var(--ease-out),
 		transform var(--t-fast) var(--ease-out);
 }
 .cover-card .more {
@@ -754,7 +851,7 @@ textarea.field {
 	background: var(--veil);
 	color: var(--on-media);
 	font-size: var(--text-small);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 }
 .chip i {
 	width: 7px;
@@ -765,6 +862,7 @@ textarea.field {
 /* Your own score: outlined in its tier colour. */
 .chip.score {
 	min-width: 38px;
+	font-weight: var(--w-strong);
 	justify-content: center;
 	font-size: var(--text-label);
 	color: var(--t, var(--on-media));
@@ -812,7 +910,7 @@ textarea.field {
 }
 .empty-state strong {
 	font-size: var(--text-title-sm);
-	font-weight: 600;
+	font-weight: var(--w-strong);
 	letter-spacing: -0.01em;
 }
 .empty-state p {
@@ -872,7 +970,7 @@ textarea.field {
 }
 .error-state strong {
 	font-size: var(--text-body-lg);
-	font-weight: 600;
+	font-weight: var(--w-strong);
 }
 .error-state p {
 	margin: 0;
@@ -916,7 +1014,7 @@ textarea.field {
 	background: var(--surface-overlay);
 	box-shadow: var(--shadow-float);
 	font-size: var(--text-body);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 }
 .toast.error {
 	color: var(--bad);
@@ -928,7 +1026,7 @@ textarea.field {
 	border-radius: var(--radius);
 	background: var(--accent-soft);
 	color: var(--accent-2);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 }
 .toast .undo:hover {
 	background: var(--accent-soft-2);
@@ -961,7 +1059,7 @@ textarea.field {
 	box-shadow: var(--shadow-float);
 	color: var(--fg);
 	font-size: var(--text-small);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	line-height: 1.35;
 }
 .tip .kbd {
@@ -974,15 +1072,15 @@ textarea.field {
 
 /* ── Right-click menu (src/app.css .cm; QuickEdit.svelte, ContextMenu.svelte) ──
    The same menu on both sides of the site: QuickEdit for an anime or a manga, ContextMenu for a film, a series,
-   a Jellyfin episode, a link or the page. A head (cover, title, kind), then rows two by two (a mark, the label,
-   a key on the right), filets between the groups, the hint at the foot. In the app it is position: fixed at the
+   a Jellyfin episode, a link or the page. A head (cover, title, kind), then one row under the other (a mark, the
+   label, a key on the right), filets between the groups. In the app it is position: fixed at the
    pointer; here it sits in the flow. */
 .cm {
 	position: relative;
-	z-index: 150;
-	width: 360px;
+	z-index: var(--z-menu);
+	width: 280px;
 	max-width: calc(100vw - 16px);
-	max-height: calc(100vh - 16px);
+	max-height: calc(100dvh - 16px);
 	overflow-y: auto;
 	padding: 6px;
 	display: grid;
@@ -1019,7 +1117,7 @@ textarea.field {
 }
 .cm-head b {
 	font-size: var(--text-body);
-	font-weight: 600;
+	font-weight: var(--w-strong);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -1038,7 +1136,7 @@ textarea.field {
 }
 .cm-grid {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
 	gap: 2px;
 }
 .cm-row {
@@ -1054,13 +1152,13 @@ textarea.field {
 	color: var(--fg-2);
 	font: inherit;
 	font-size: var(--text-body);
-	font-weight: 500;
+	font-weight: var(--w-medium);
 	text-align: left;
 	white-space: nowrap;
 	cursor: pointer;
 	transition:
-		background var(--t-fast),
-		color var(--t-fast),
+		background var(--t-fast) var(--ease-out),
+		color var(--t-fast) var(--ease-out),
 		transform var(--t-fast) var(--ease-out);
 }
 .cm-row > span {
@@ -1093,7 +1191,7 @@ textarea.field {
 /* Watch leads the menu, in the colour of the Watch buttons. */
 .cm-row.watch {
 	color: var(--fg);
-	font-weight: 600;
+	font-weight: var(--w-strong);
 }
 .cm-row.watch svg {
 	color: var(--jellyfin-watch);
@@ -1112,25 +1210,19 @@ textarea.field {
 	border-radius: var(--radius-key);
 	background: var(--surface-3);
 	box-shadow: inset 0 -1px 0 var(--line-2);
-	font: 600 var(--text-caption) var(--font);
+	font: var(--w-strong) var(--text-caption) var(--font);
 	color: var(--fg-3);
 }
 .cm-label {
 	padding: 6px 10px 4px;
 	font-size: var(--text-small);
-	font-weight: 500;
+	font-weight: var(--w-medium);
 	color: var(--fg-3);
-}
-.cm-hint {
-	padding: 4px 10px 2px;
-	font-size: var(--text-caption);
-	color: var(--fg-3);
-	text-align: center;
 }
 /* QuickEdit's own parts (an anime or a manga): the six statuses with their dot, episodes and score. */
 .cm .statuses .on {
 	background: color-mix(in srgb, var(--dot) 14%, var(--surface-2));
-	font-weight: 600;
+	font-weight: var(--w-medium);
 }
 .cm .statuses i {
 	flex: none;
@@ -1146,23 +1238,12 @@ textarea.field {
 }
 .cm .edit {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
 	gap: 6px;
 	padding: 4px 0;
 }
-.cm .edit .stepper {
-	min-width: 0;
-	padding: 0 4px;
-	justify-content: center;
-}
-.cm .edit .stepper > button:first-of-type {
+/* The label on the left, the whole control grouped on the right. */
+.cm .edit .lbl {
 	margin-right: auto;
-}
-.cm .edit .stepper > button:last-of-type {
-	margin-left: auto;
-}
-.cm .cm-hint {
-	margin: 2px 0 0;
 }
 
 /* ── Edit dialog (src/lib/components/EntryEditor.svelte) ───── */
@@ -1200,7 +1281,7 @@ textarea.field {
 .editor .ttl small {
 	color: var(--fg-2);
 	font-size: var(--text-label);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 }
 /* The title as on the title page: the display serif. */
 .editor h2 {
@@ -1249,12 +1330,12 @@ textarea.field {
 	background: none;
 	color: var(--fg-2);
 	font-size: var(--text-body);
-	font-weight: 600;
+	font-weight: var(--w-medium);
 	white-space: nowrap;
 	overflow: hidden;
 	transition:
 		background var(--t-med) var(--ease-out),
-		color var(--t-fast);
+		color var(--t-fast) var(--ease-out);
 }
 .editor .statuses button:hover {
 	color: var(--fg);
@@ -1292,12 +1373,12 @@ textarea.field {
 }
 .editor .name {
 	display: grid;
-	font-weight: 600;
+	font-weight: var(--w-strong);
 	color: var(--fg);
 }
 .editor .name small {
 	font-size: var(--text-small);
-	font-weight: 400;
+	font-weight: var(--w-regular);
 	color: var(--fg-3);
 }
 /* Every stepper of the form the same width, so their − and + line up down the rows. */
@@ -1321,7 +1402,7 @@ textarea.field {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	font-weight: 600;
+	font-weight: var(--w-strong);
 	font-size: var(--text-title);
 	letter-spacing: -0.03em;
 }

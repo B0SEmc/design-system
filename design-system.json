@@ -123,7 +123,12 @@
     "heart.svg",
     "face-happy.svg",
     "face-meh.svg",
-    "face-sad.svg"
+    "face-sad.svg",
+    "check-all.svg",
+    "cast.svg",
+    "airplay.svg",
+    "pip.svg",
+    "flag.svg"
    ],
    "files": {
     "list.svg": {
@@ -545,6 +550,36 @@
      "blob": "8b8792b3ee95346c51c079f158b42ab4",
      "size": 277,
      "type": "image/svg+xml"
+    },
+    "check-all.svg": {
+     "name": "check-all.svg",
+     "blob": "232c940f372630f1ad8be363cf7b1243",
+     "size": 227,
+     "type": "image/svg+xml"
+    },
+    "cast.svg": {
+     "name": "cast.svg",
+     "blob": "1c14826653d0f173ab5c1b2490813eef",
+     "size": 306,
+     "type": "image/svg+xml"
+    },
+    "airplay.svg": {
+     "name": "airplay.svg",
+     "blob": "fdfc15b62660f9532408b2e02dc147ef",
+     "size": 288,
+     "type": "image/svg+xml"
+    },
+    "pip.svg": {
+     "name": "pip.svg",
+     "blob": "f4f6798ce545677b000874dfc374e158",
+     "size": 273,
+     "type": "image/svg+xml"
+    },
+    "flag.svg": {
+     "name": "flag.svg",
+     "blob": "4dcfd877436f0be0ca3c871f4ca14bfb",
+     "size": 227,
+     "type": "image/svg+xml"
     }
    }
   }
@@ -556,8 +591,8 @@
  },
  "lastChange": {
   "by": "Marcel",
-  "at": "2026-12-10T22:30:00Z",
-  "via": "GitHub · Fairy-Jeux/cine@3a268f7 (web/)",
-  "note": "No text-stroke (fake bold) anywhere; Home head without greeting; one right-click menu (.cm) for the whole site; sections in your order; bars above page transitions; roles at chroma 0.16; 8 new icons"
+  "at": "2026-12-30T18:45:00Z",
+  "via": "GitHub · Fairy-Jeux/cine@5e4fe97 (web/)",
+  "note": "Weights by role, one adaptive accent and night, named layers, busy and link buttons, labelled fields, Confirm, one-column right-click menu, phone safe areas, 5 new icons"
  }
 }

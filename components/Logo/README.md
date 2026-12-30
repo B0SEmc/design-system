@@ -10,7 +10,7 @@ The mark (three gradient bars on a dark rounded tile) beside the wordmark "Anib0
 
 ## Rules
 - Write the name "Anib0se", as the app, manifest and README do: capital A, then a zero. Only the 0 takes the gradient (`accent` to `accent-alt`, 135°). The design system is named Zéro after it.
-- Wordmark: Be Vietnam Pro at 20px / 600 (`text-title`), −0.03em, 10px from the mark, in `fg`. Never heavier than 600.
+- Wordmark: Be Vietnam Pro at 20px / `w-strong` (`text-title`), −0.03em, 10px from the mark, in `fg`. Never heavier than 600.
 - The mark keeps its own dark tile (`ink`) in both themes; do not recolour or redraw it. Use the files in Assets › Logos.
 
 ## Source

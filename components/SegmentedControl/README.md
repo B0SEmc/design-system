@@ -10,7 +10,7 @@ A track of options with one thumb that glides to the chosen one; also the shape 
 
 ## Behaviour
 - Track: `seg-track` (= `surface-2`), 4px padding, 2px gap, `radius` (12px) corners: the same corner as the options inside, no smaller inner corner and no capsule.
-- Options: `ctl-inner` (30px) tall, 0 14px, 14px / 600, `fg-2`, hover `fg`.
+- Options: `ctl-inner` (30px) tall, 0 14px, 14px / `w-medium`, `fg-2`, hover `fg`.
 - Thumb: `seg-thumb` (= `surface`) with `seg-thumb-shadow`, `radius` corners. With `data-glide`, one absolutely positioned `.glide` element slides edge by edge over 300ms `ease-out`, keeping its colour while it moves; it never bounces.
 - On phones a track that is too long scrolls sideways rather than push the page wider.
 
