@@ -12,7 +12,7 @@ The one tooltip of the whole site, in place of the browser's native bubbles: fro
 ## Behaviour
 - Shows after 450ms under the pointer or on keyboard focus; once one has shown, the next within 350ms shows at once. Hides on press, on a key, on scroll. Never on touch.
 - Placed 8px under its target, centred, or above it near the bottom of the screen; kept 8px inside the window.
-- `surface-3` at 88% over `glass-filter`, `shadow-float`, `radius-key` (6px) corners, 6px 10px, 13px / 600 in `fg`, at most 320px wide. It fades in over 120ms with a 3px slide.
+- `surface-3` at 88% over `glass-filter`, `shadow-float`, `radius-key` (6px) corners, 6px 10px, 13px / `w-medium` in `fg`, at most 320px wide. It fades in over 120ms with a 3px slide.
 
 ## Source
 

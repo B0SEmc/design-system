@@ -11,7 +11,7 @@ A friendly "nothing here" block: an icon in a soft accent tile, a line saying wh
 ## Behaviour
 - Panel: 56px 24px padding (compact 28px 16px), `radius` (12px) corners, a `surface`-to-transparent fade with an inset `line`.
 - Icon: a 56px rounded-square tile (40 compact) at `radius-sq`, in `accent-soft`, glyph in `accent-2` at 26px (20 compact). Never a disc.
-- Title 17px / 600 (15 compact) in `fg`; text 15px (14 compact) in `fg-2`, at most 460px wide. It rises in on mount.
+- Title 17px / `w-strong` (15 compact) in `fg`; text 15px (14 compact) in `fg-2`, at most 460px wide. It rises in on mount.
 
 ## Writing
 - The title states the fact ("This list is empty.", "Nothing announced yet"); the text suggests the way out ("Add titles to your list and they will appear here."). No blame, no exclamation marks.

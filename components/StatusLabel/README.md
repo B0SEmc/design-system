@@ -9,7 +9,7 @@ A list status as a dot and a word in the status colour: the one way a status is 
 - `<span class="st" style="--c: var(--st-CURRENT)">Watching</span>`: the status colour in `--c` and the status word as text (anime says Watching / Rewatching, manga Reading / Rereading). Without `--c` it is neutral.
 
 ## Behaviour
-- 22px tall, 0 8px, `radius-key` (6px) corners, 13px / 600; the word in the status colour on a 13% fill of it, with an inset edge at 30%. The dot is 6px at `radius-dot`, a rounded square, never a circle.
+- 22px tall, 0 8px, `radius-key` (6px) corners, 13px / `w-medium`; the word in the status colour on a 13% fill of it, with no outline. The dot is 6px at `radius-dot`, a rounded square, never a circle.
 - The colour is never the only signal: the word is always there. Dropped stays pink, always.
 
 ## Accessibility

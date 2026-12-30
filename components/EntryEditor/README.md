@@ -10,7 +10,7 @@ The edit dialog of a list entry: status, score, progress, dates, notes and priva
 
 ## Behaviour
 - Dialog: 600px wide, `surface-overlay`, `shadow-pop`, `radius` corners, over a `veil-soft` backdrop with `blur-backdrop`. On a phone it takes the whole screen, with no corner, its save bar always in reach.
-- Head: the title's banner (or a wash of its cover colour) fading into the dialog, a 64px cover, "Anime · TV · 24 episodes" in `fg-2`, and the title in the display serif (`page`, 30px) on one line. Close is a square icon button on `scrim-soft` (Esc).
+- Head: the title's banner (or a wash of the accent) fading into the dialog, a 64px cover, "Anime · TV · 24 episodes" in `fg-2`, and the title in the display serif (`page`, 30px) on one line. Close is a square icon button on `scrim-soft` (Esc).
 - **Statuses in a segmented track**: the six as two even rows of three; the chosen one is the raised thumb, tinted 14% with its colour.
 - **Settings-style rows in a `surface-box`**: the name on the left, its control on the right, a `line` hairline between rows, 56px tall. Every number is a Stepper (score with its fine step at Shift+click, episodes with "/ 24", rewatches), all the same width so their − and + line up; dates are fields with a Today shortcut; Private is a Switch with its hint under the name.
 - Notes: a `textarea.field`, a well like every field.
